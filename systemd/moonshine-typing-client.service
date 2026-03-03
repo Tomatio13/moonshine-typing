@@ -1,0 +1,16 @@
+[Unit]
+Description=Moonshine Typing Client
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Agentic/moonshine-typing
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.config/moonshine-typing/moonshine.env
+ExecStart=/usr/bin/env uv run %h/Agentic/moonshine-typing/client.py --output-mode clipboard --preview-mode browser
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
